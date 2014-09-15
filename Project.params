@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SSIS:Parameters xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
+  <SSIS:Parameter SSIS:Name="AgricultureDB_ConnectionString">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{12345678-ABCD-EFAB-CDEF-123456789012}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Main database connection for Agriculture Analytics platform</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=AgricultureAnalyticsDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="WeatherAPI_Endpoint">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{23456789-BCDE-FABC-DEFA-234567890123}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Weather API endpoint for environmental data collection</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">https://api.weather.gov/agriculture</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="IoT_SensorAPI_Endpoint">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{34567890-CDEF-ABCD-EFAB-345678901234}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">IoT sensor API endpoint for real-time crop and soil monitoring</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">https://api.iot-agriculture.com/sensors</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="SupplyChain_TraceabilityAPI">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{45678901-DEFA-BCDE-FABC-456789012345}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Supply chain traceability API for food safety compliance</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">https://api.foodsafety.gov/traceability</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="BatchSize">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{56789012-EFAB-CDEF-ABCD-567890123456}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Batch size for data processing operations</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">10000</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="DataRetentionDays">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{67890123-FABC-DEFA-BCDE-678901234567}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Number of days to retain raw data before archiving</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">365</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="EnableRealTimeProcessing">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{78901234-ABCD-EFAB-CDEF-789012345678}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Enable real-time processing for critical agriculture data</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">True</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">11</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="SustainabilityReporting_Enabled">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{89012345-BCDE-FABC-DEFA-890123456789}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Enable sustainability and ESG reporting features</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">True</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">11</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="FoodSafety_ComplianceLevel">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{90123456-CDEF-ABCD-EFAB-901234567890}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Food safety compliance level (FDA, USDA, HACCP, etc.)</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">HACCP_LEVEL_3</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  
+  <SSIS:Parameter SSIS:Name="CropPrediction_ModelVersion">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="ID">{01234567-DEFA-BCDE-FABC-012345678901}</SSIS:Property>
+      <SSIS:Property SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property SSIS:Name="Description">Machine learning model version for crop yield prediction</SSIS:Property>
+      <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">CROP_PREDICTION_V3.2</SSIS:Property>
+      <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+</SSIS:Parameters>

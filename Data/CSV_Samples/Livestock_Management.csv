@@ -1,0 +1,21 @@
+LivestockID,FarmID,AnimalType,Breed,AnimalCount,AverageWeight,HealthStatus,VaccinationStatus,FeedType,FeedConsumption_Daily,MilkProduction_Daily,EggProduction_Daily,ReproductionRate,MortalityRate,VeterinaryCosts,FeedCosts_Monthly,HousingType,PastureAcres,LastHealthCheck,RecordDate
+LIVE001,FARM002,Dairy Cattle,Holstein,250,1400,Excellent,Up to Date,TMR Mix,55,8500,0,85,2.1,15000,45000,Free Stall Barn,300,2026-01-25,2026-01-30
+LIVE002,FARM002,Dairy Cattle,Jersey,100,1000,Good,Up to Date,TMR Mix,45,3200,0,88,1.8,8000,18000,Free Stall Barn,150,2026-01-25,2026-01-30
+LIVE003,FARM004,Beef Cattle,Angus,800,1200,Good,Current,Grass/Hay,35,0,0,92,3.2,25000,0,Open Range,6000,2026-01-20,2026-01-30
+LIVE004,FARM004,Beef Cattle,Hereford,400,1150,Good,Current,Grass/Hay,33,0,0,90,2.8,12000,0,Open Range,2000,2026-01-20,2026-01-30
+LIVE005,FARM010,Beef Cattle,Black Angus,1200,1300,Excellent,Current,Grass Fed,40,0,0,94,2.5,30000,0,Rotational Grazing,10000,2026-01-22,2026-01-30
+LIVE006,FARM014,Horses,Thoroughbred,45,1100,Excellent,Current,Hay/Grain,25,0,0,75,1.2,18000,8000,Stables,400,2026-01-28,2026-01-30
+LIVE007,FARM014,Horses,Quarter Horse,25,1050,Good,Current,Hay/Grain,23,0,0,80,0.8,8000,4500,Stables,200,2026-01-28,2026-01-30
+LIVE008,FARM018,Beef Cattle,Brahman,2000,1250,Good,Current,Range Grass,38,0,0,89,3.5,45000,0,Open Range,12000,2026-01-18,2026-01-30
+LIVE009,FARM018,Sheep,Dorper,500,150,Good,Current,Pasture/Hay,4,0,0,120,4.2,8000,3000,Pasture,800,2026-01-18,2026-01-30
+LIVE010,FARM018,Goats,Boer,200,180,Good,Current,Browse/Hay,5,0,0,150,3.8,3000,1200,Pasture,300,2026-01-18,2026-01-30
+LIVE011,FARM017,Dairy Cattle,Brown Swiss,180,1350,Excellent,Up to Date,Organic TMR,50,5400,0,87,1.9,12000,32000,Organic Barn,250,2026-01-26,2026-01-30
+LIVE012,FARM020,Chickens,Rhode Island Red,2000,6,Good,Current,Layer Feed,0.25,0,1600,0,8.5,2000,3000,Free Range,50,2026-01-24,2026-01-30
+LIVE013,FARM020,Chickens,Leghorn,1500,5.5,Good,Current,Layer Feed,0.23,0,1350,0,7.8,1500,2200,Free Range,40,2026-01-24,2026-01-30
+LIVE014,FARM015,Fish,Atlantic Salmon,50000,8,Good,Vaccinated,Fish Pellets,2500,0,0,0,12.5,15000,25000,Sea Cages,0,2026-01-29,2026-01-30
+LIVE015,FARM015,Shellfish,Blue Mussels,100000,0.5,Excellent,N/A,Natural Plankton,0,0,0,0,8.2,2000,0,Suspended Lines,0,2026-01-29,2026-01-30
+LIVE016,FARM012,Pigs,Yorkshire,150,250,Good,Current,Corn/Soy Mix,8,0,0,85,4.1,5000,9000,Confinement,0,2026-01-27,2026-01-30
+LIVE017,FARM012,Pigs,Hampshire,100,240,Good,Current,Corn/Soy Mix,7.5,0,0,88,3.9,3500,6000,Confinement,0,2026-01-27,2026-01-30
+LIVE018,FARM006,Chickens,Broiler,5000,4.5,Good,Current,Broiler Feed,0.2,0,0,0,6.2,3000,8000,Confinement,0,2026-01-23,2026-01-30
+LIVE019,FARM007,Sheep,Merino,80,140,Excellent,Current,Pasture,3.5,0,0,110,2.1,1500,800,Pasture,100,2026-01-21,2026-01-30
+LIVE020,FARM013,Goats,Nubian,60,160,Good,Current,Desert Browse,4.5,180,0,140,3.2,1200,600,Open Range,150,2026-01-19,2026-01-30

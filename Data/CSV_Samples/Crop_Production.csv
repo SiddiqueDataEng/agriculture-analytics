@@ -1,0 +1,21 @@
+ProductionID,FarmID,CropType,Variety,PlantingDate,HarvestDate,PlantedAcres,HarvestedAcres,YieldPerAcre,TotalYield,QualityGrade,MarketPrice,TotalRevenue,ProductionCosts,NetProfit,WeatherConditions,IrrigationUsed,FertilizerType,PestControlMethod,CertificationStatus,RecordDate
+PROD001,FARM001,Tomatoes,Roma,2025-03-15,2025-07-20,50,48,25000,1200000,Grade A,2.50,3000000,1800000,1200000,Favorable,Drip Irrigation,Organic Compost,Beneficial Insects,Organic,2026-01-30
+PROD002,FARM001,Lettuce,Romaine,2025-04-01,2025-06-15,30,30,18000,540000,Grade A,1.80,972000,450000,522000,Good,Sprinkler,Organic Fertilizer,Crop Rotation,Organic,2026-01-30
+PROD003,FARM002,Corn,Field Corn,2025-04-20,2025-09-30,800,795,180,143100,Grade 2,4.20,601020,320000,281020,Average,Rain-fed,Nitrogen,Herbicide,Conventional,2026-01-30
+PROD004,FARM002,Soybeans,Non-GMO,2025-05-10,2025-10-15,400,398,45,17910,Grade 1,12.50,223875,160000,63875,Good,Rain-fed,Phosphorus,Integrated Pest Management,Non-GMO,2026-01-30
+PROD005,FARM003,Wheat,Hard Red Winter,2025-09-15,2026-07-10,5000,4980,65,323700,Grade 1,6.80,2201160,2000000,201160,Challenging,Rain-fed,NPK Blend,Fungicide,Conventional,2026-01-30
+PROD006,FARM004,Hay,Alfalfa,2025-05-01,2025-08-30,2000,1980,4.5,8910,Premium,180.00,1603800,800000,803800,Excellent,Flood Irrigation,Organic Matter,Natural,Conventional,2026-01-30
+PROD007,FARM005,Apples,Gala,2024-04-15,2025-09-20,200,198,800,158400,Extra Fancy,1.20,190080,120000,70080,Good,Micro-sprinkler,Organic Fertilizer,Organic Spray,Organic,2026-01-30
+PROD008,FARM005,Cherries,Bing,2024-04-10,2025-06-25,100,98,600,58800,Premium,4.50,264600,80000,184600,Excellent,Drip Irrigation,Compost,Beneficial Insects,Organic,2026-01-30
+PROD009,FARM006,Corn,Sweet Corn,2025-05-15,2025-08-20,3200,3180,220,699600,Grade A,0.35,244860,1280000,-1035140,Poor,Center Pivot,Synthetic Fertilizer,Pesticide,Conventional,2026-01-30
+PROD010,FARM007,Grapes,Cabernet Sauvignon,2024-04-01,2025-09-15,300,298,8,2384,Premium,2500.00,5960000,900000,5060000,Excellent,Drip Irrigation,Organic Compost,Integrated Pest Management,Sustainable,2026-01-30
+PROD011,FARM007,Grapes,Chardonnay,2024-04-05,2025-09-10,300,295,7.5,2212.5,Premium,2200.00,4887500,850000,4037500,Good,Drip Irrigation,Organic Fertilizer,Natural Predators,Sustainable,2026-01-30
+PROD012,FARM008,Wheat,Hard Red Winter,2025-09-20,2026-07-15,4500,4475,58,259550,Grade 2,6.50,1687075,1800000,-112925,Drought,Rain-fed,Starter Fertilizer,Herbicide,Conventional,2026-01-30
+PROD013,FARM009,Oranges,Valencia,2024-03-01,2025-12-30,800,795,600,477000,Grade A,0.80,381600,320000,61600,Good,Micro-sprinkler,Citrus Fertilizer,IPM,Integrated Pest Management,2026-01-30
+PROD014,FARM009,Grapefruit,Ruby Red,2024-03-01,2025-11-15,700,690,450,310500,Grade A,0.90,279450,280000,-550,Average,Micro-sprinkler,Citrus Blend,Selective Spraying,Integrated Pest Management,2026-01-30
+PROD015,FARM011,Cotton,Upland Cotton,2025-04-25,2025-10-30,2800,2750,1100,3025000,Middling,0.72,2178000,1400000,778000,Good,Furrow Irrigation,Nitrogen,Bollworm Control,Conventional,2026-01-30
+PROD016,FARM013,Dates,Medjool,2024-01-01,2025-10-31,450,445,2000,890000,Fancy,8.00,7120000,1800000,5320000,Excellent,Flood Irrigation,Palm Fertilizer,Minimal,Water Efficient,2026-01-30
+PROD017,FARM013,Peppers,Bell Peppers,2025-03-20,2025-08-15,450,440,30000,13200000,Grade A,1.50,19800000,2700000,17100000,Good,Drip Irrigation,Organic Compost,Beneficial Insects,Water Efficient,2026-01-30
+PROD018,FARM016,Soybeans,Conventional,2025-05-05,2025-10-20,3800,3780,48,181440,Grade 1,11.80,2140992,1520000,620992,Good,Rain-fed,Starter Fertilizer,Herbicide,Conventional,2026-01-30
+PROD019,FARM017,Corn,Silage Corn,2025-04-30,2025-09-15,600,595,22,13090,Feed Grade,45.00,589050,240000,349050,Good,Center Pivot,Dairy Fertilizer,Minimal,Organic,2026-01-30
+PROD020,FARM019,Hops,Cascade,2024-04-15,2025-08-30,175,170,1800,306000,Alpha Acid 6.5%,12.00,3672000,525000,3147000,Excellent,Drip Irrigation,Organic Fertilizer,Organic Spray,Organic,2026-01-30

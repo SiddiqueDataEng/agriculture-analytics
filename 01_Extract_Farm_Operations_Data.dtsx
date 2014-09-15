@@ -1,0 +1,667 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/30/2026 12:00:00 PM"
+  DTS:CreatorComputerName="ENTERPRISE-SERVER"
+  DTS:CreatorName="SSIS Developer"
+  DTS:DTSID="{A1B2C3D4-E5F6-7A8B-9C0D-1E2F3A4B5C6D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="01_Extract_Farm_Operations_Data"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{B2C3D4E5-F6A7-8B9C-0D1E-2F3A4B5C6D7E}">
+  
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Property DTS:Name="Description">Extracts comprehensive farm operations data including field activities, equipment usage, and resource management from multiple agricultural systems</DTS:Property>
+  
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{C3D4E5F6-A7B8-9C0D-1E2F-3A4B5C6D7E8F}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="ExtractStartTime">
+      <DTS:VariableValue DTS:DataType="7">1/30/2026 12:00:00 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{D4E5F6A7-B8C9-0D1E-2F3A-4B5C6D7E8F9A}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="ProcessedOperations">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{E5F6A7B8-C9D0-1E2F-3A4B-5C6D7E8F9A0B}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="FarmManagementSystems">
+      <DTS:VariableValue DTS:DataType="8">FarmLogs,AgriTracker,FieldOps,CropManager</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  
+  <DTS:Executables>
+    <!-- Data Flow Task: Extract Farm Operations Data -->
+    <DTS:Executable DTS:refId="Package\Extract Farm Operations Data" DTS:CreationName="Microsoft.Pipeline" DTS:DTSID="{F6A7B8C9-D0E1-2F3A-4B5C-6D7E8F9A0B1C}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Extract Farm Operations Data" DTS:TaskContact="Extracts farm operations data from multiple agricultural management systems">
+      
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline>
+          <components>
+            <!-- OLE DB Source: Farm Management Systems -->
+            <component name="Farm Management Systems Source" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[STG].[FarmOperations_Raw]</property>
+                <property name="AccessMode" dataType="System.Int32">0</property>
+                <property name="SqlCommand" dataType="System.String">
+                  SELECT 
+                    fo.OperationID,
+                    fo.FarmID,
+                    fo.FieldID,
+                    fo.PlantingID,
+                    fo.OperationType,
+                    fo.OperationDate,
+                    fo.StartTime,
+                    fo.EndTime,
+                    fo.EquipmentUsed,
+                    fo.OperatorName,
+                    fo.MaterialsUsed,
+                    fo.Quantity,
+                    fo.Unit,
+                    fo.Cost,
+                    fo.WeatherConditions,
+                    fo.SoilConditions,
+                    fo.Notes,
+                    fo.GPSCoordinates,
+                    f.FarmName,
+                    f.Location as FarmLocation,
+                    fd.FieldName,
+                    fd.Acreage,
+                    fd.SoilType,
+                    cp.CropName,
+                    cp.PlantingDate,
+                    eq.EquipmentName,
+                    eq.FuelConsumption,
+                    eq.EmissionLevel,
+                    fo.CreatedDate,
+                    fo.LastModified
+                  FROM [Main].[FarmOperations] fo
+                  INNER JOIN [Main].[Farms] f ON fo.FarmID = f.FarmID
+                  LEFT JOIN [Main].[Fields] fd ON fo.FieldID = fd.FieldID
+                  LEFT JOIN [Main].[CropPlantings] cp ON fo.PlantingID = cp.PlantingID
+                  LEFT JOIN [Main].[Equipment] eq ON fo.EquipmentUsed = eq.SerialNumber
+                  WHERE fo.OperationDate >= DATEADD(day, -7, GETDATE())
+                    AND f.IsActive = 1
+                  ORDER BY fo.OperationDate DESC, fo.FarmID
+                </property>
+              </properties>
+              <outputs>
+                <output name="OLE DB Source Output" />
+                <output name="OLE DB Source Error Output" isErrorOut="true" />
+              </outputs>
+            </component>
+
+            <!-- Script Component: Farm Operations Analytics Processor -->
+            <component name="Farm Operations Analytics Processor" componentClassID="Microsoft.ScriptComponentTransform" contactInfo="Script Component;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0">
+              <properties>
+                <property name="UserComponentTypeName" dataType="System.String">Microsoft.SqlServer.Dts.Pipeline.ScriptComponentHost, Microsoft.SqlServer.TxScript, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91</property>
+              </properties>
+              <inputs>
+                <input name="Input 0" hasSideEffects="true">
+                  <inputColumns>
+                    <inputColumn lineageId="1" name="OperationID" />
+                    <inputColumn lineageId="2" name="FarmID" />
+                    <inputColumn lineageId="3" name="OperationType" />
+                    <inputColumn lineageId="4" name="OperationDate" />
+                    <inputColumn lineageId="5" name="Quantity" />
+                    <inputColumn lineageId="6" name="Cost" />
+                    <inputColumn lineageId="7" name="Acreage" />
+                    <inputColumn lineageId="8" name="FuelConsumption" />
+                    <inputColumn lineageId="9" name="EmissionLevel" />
+                    <inputColumn lineageId="10" name="WeatherConditions" />
+                    <inputColumn lineageId="11" name="SoilConditions" />
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output name="Output 0" synchronousInputId="1">
+                  <outputColumns>
+                    <outputColumn name="EfficiencyScore" dataType="r8" />
+                    <outputColumn name="CostPerAcre" dataType="cy" />
+                    <outputColumn name="ProductivityIndex" dataType="r8" />
+                    <outputColumn name="SustainabilityRating" dataType="r8" />
+                    <outputColumn name="EnvironmentalImpact" dataType="r8" />
+                    <outputColumn name="ResourceUtilization" dataType="r8" />
+                    <outputColumn name="OperationCategory" dataType="wstr" length="100" />
+                    <outputColumn name="SeasonalityFactor" dataType="r8" />
+                    <outputColumn name="WeatherImpactScore" dataType="r8" />
+                    <outputColumn name="SoilConditionScore" dataType="r8" />
+                    <outputColumn name="OptimizationRecommendations" dataType="wstr" length="500" />
+                    <outputColumn name="ProcessedMetrics" dataType="wstr" length="4000" />
+                  </outputColumns>
+                </output>
+              </outputs>
+              <script>
+                <![CDATA[
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+using System.Text.Json;
+using System.Collections.Generic;
+using System.Linq;
+
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    private Dictionary<string, double> operationWeights;
+    private Dictionary<string, double> seasonalFactors;
+    private Dictionary<string, string[]> operationCategories;
+
+    public override void PreExecute()
+    {
+        base.PreExecute();
+        InitializeAnalyticsModels();
+    }
+
+    public override void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+        try
+        {
+            // Calculate comprehensive farm operation analytics
+            var efficiencyScore = CalculateEfficiencyScore(Row);
+            var costPerAcre = CalculateCostPerAcre(Row);
+            var productivityIndex = CalculateProductivityIndex(Row);
+            var sustainabilityRating = CalculateSustainabilityRating(Row);
+            var environmentalImpact = CalculateEnvironmentalImpact(Row);
+            var resourceUtilization = CalculateResourceUtilization(Row);
+            var operationCategory = CategorizeOperation(Row);
+            var seasonalityFactor = CalculateSeasonalityFactor(Row);
+            var weatherImpactScore = CalculateWeatherImpactScore(Row);
+            var soilConditionScore = CalculateSoilConditionScore(Row);
+            var optimizationRecommendations = GenerateOptimizationRecommendations(Row);
+            var processedMetrics = ProcessOperationMetrics(Row);
+
+            // Set output values
+            Row.EfficiencyScore = efficiencyScore;
+            Row.CostPerAcre = (decimal)costPerAcre;
+            Row.ProductivityIndex = productivityIndex;
+            Row.SustainabilityRating = sustainabilityRating;
+            Row.EnvironmentalImpact = environmentalImpact;
+            Row.ResourceUtilization = resourceUtilization;
+            Row.OperationCategory = operationCategory;
+            Row.SeasonalityFactor = seasonalityFactor;
+            Row.WeatherImpactScore = weatherImpactScore;
+            Row.SoilConditionScore = soilConditionScore;
+            Row.OptimizationRecommendations = optimizationRecommendations;
+            Row.ProcessedMetrics = processedMetrics;
+
+            // Update processing counter
+            Variables.ProcessedOperations++;
+        }
+        catch (Exception ex)
+        {
+            // Log error and set default values
+            Row.EfficiencyScore = 0.0;
+            Row.CostPerAcre = 0;
+            Row.ProductivityIndex = 0.0;
+            Row.SustainabilityRating = 0.5;
+            Row.EnvironmentalImpact = 0.5;
+            Row.ResourceUtilization = 0.5;
+            Row.OperationCategory = "Unknown";
+            Row.SeasonalityFactor = 1.0;
+            Row.WeatherImpactScore = 0.5;
+            Row.SoilConditionScore = 0.5;
+            Row.OptimizationRecommendations = "";
+            Row.ProcessedMetrics = $"{{\"error\": \"{ex.Message}\"}}";
+        }
+    }
+
+    private void InitializeAnalyticsModels()
+    {
+        // Operation efficiency weights
+        operationWeights = new Dictionary<string, double>
+        {
+            {"Planting", 1.2}, {"Fertilizing", 1.0}, {"Harvesting", 1.3},
+            {"Irrigation", 1.1}, {"Pest Control", 0.9}, {"Soil Preparation", 1.0},
+            {"Cultivation", 0.8}, {"Pruning", 0.7}, {"Weeding", 0.6}
+        };
+
+        // Seasonal adjustment factors
+        seasonalFactors = new Dictionary<string, double>
+        {
+            {"Spring", 1.2}, {"Summer", 1.0}, {"Fall", 1.1}, {"Winter", 0.8}
+        };
+
+        // Operation category definitions
+        operationCategories = new Dictionary<string, string[]>
+        {
+            {"Field Preparation", new[] {"Plowing", "Disking", "Soil Preparation", "Land Leveling"}},
+            {"Planting Operations", new[] {"Seeding", "Planting", "Transplanting"}},
+            {"Crop Maintenance", new[] {"Fertilizing", "Irrigation", "Cultivation", "Weeding"}},
+            {"Pest Management", new[] {"Pest Control", "Disease Control", "Herbicide Application"}},
+            {"Harvest Operations", new[] {"Harvesting", "Threshing", "Drying", "Storage"}},
+            {"Equipment Maintenance", new[] {"Maintenance", "Repair", "Calibration"}}
+        };
+    }
+
+    private double CalculateEfficiencyScore(Input0Buffer row)
+    {
+        double efficiencyScore = 50.0; // Base efficiency score
+        
+        // Cost efficiency factor
+        if (row.Acreage > 0 && row.Cost > 0)
+        {
+            double costPerAcre = (double)row.Cost / row.Acreage;
+            if (costPerAcre <= 100) efficiencyScore += 20.0; // Very efficient
+            else if (costPerAcre <= 200) efficiencyScore += 10.0; // Efficient
+            else if (costPerAcre >= 500) efficiencyScore -= 20.0; // Inefficient
+        }
+        
+        // Operation type weight
+        if (operationWeights.ContainsKey(row.OperationType))
+        {
+            efficiencyScore *= operationWeights[row.OperationType];
+        }
+        
+        // Fuel consumption impact
+        if (!row.FuelConsumption_IsNull && row.FuelConsumption > 0)
+        {
+            if (row.FuelConsumption <= 5.0) efficiencyScore += 10.0; // Fuel efficient
+            else if (row.FuelConsumption >= 15.0) efficiencyScore -= 15.0; // Fuel inefficient
+        }
+        
+        // Weather condition impact
+        var weatherImpact = CalculateWeatherImpactScore(row);
+        efficiencyScore += (weatherImpact - 0.5) * 20.0;
+        
+        return Math.Max(0.0, Math.Min(100.0, efficiencyScore));
+    }
+
+    private double CalculateCostPerAcre(Input0Buffer row)
+    {
+        if (row.Acreage > 0 && row.Cost > 0)
+        {
+            return (double)row.Cost / row.Acreage;
+        }
+        return 0.0;
+    }
+
+    private double CalculateProductivityIndex(Input0Buffer row)
+    {
+        double productivityIndex = 0.5; // Base productivity
+        
+        // Quantity per acre factor
+        if (row.Acreage > 0 && row.Quantity > 0)
+        {
+            double quantityPerAcre = row.Quantity / row.Acreage;
+            productivityIndex += Math.Min(quantityPerAcre / 100.0, 0.4); // Cap at 0.4 boost
+        }
+        
+        // Operation type productivity factor
+        switch (row.OperationType.ToLower())
+        {
+            case "harvesting":
+                productivityIndex += 0.3; // High productivity operation
+                break;
+            case "planting":
+                productivityIndex += 0.2; // Medium productivity operation
+                break;
+            case "fertilizing":
+                productivityIndex += 0.15; // Medium productivity operation
+                break;
+            default:
+                productivityIndex += 0.1; // Standard productivity
+                break;
+        }
+        
+        // Efficiency score impact
+        double efficiencyScore = CalculateEfficiencyScore(row);
+        productivityIndex += (efficiencyScore / 100.0) * 0.2;
+        
+        return Math.Max(0.0, Math.Min(1.0, productivityIndex));
+    }
+
+    private double CalculateSustainabilityRating(Input0Buffer row)
+    {
+        double sustainabilityRating = 0.6; // Base sustainability
+        
+        // Fuel consumption impact (lower is better)
+        if (!row.FuelConsumption_IsNull && row.FuelConsumption > 0)
+        {
+            if (row.FuelConsumption <= 5.0) sustainabilityRating += 0.2;
+            else if (row.FuelConsumption <= 10.0) sustainabilityRating += 0.1;
+            else if (row.FuelConsumption >= 20.0) sustainabilityRating -= 0.3;
+        }
+        
+        // Emission level impact (lower is better)
+        if (!row.EmissionLevel_IsNull && row.EmissionLevel > 0)
+        {
+            if (row.EmissionLevel <= 2.0) sustainabilityRating += 0.15;
+            else if (row.EmissionLevel <= 5.0) sustainabilityRating += 0.05;
+            else if (row.EmissionLevel >= 10.0) sustainabilityRating -= 0.25;
+        }
+        
+        // Operation type sustainability factor
+        switch (row.OperationType.ToLower())
+        {
+            case "organic fertilizing":
+            case "cover cropping":
+            case "crop rotation":
+                sustainabilityRating += 0.2; // Highly sustainable practices
+                break;
+            case "pest control":
+            case "herbicide application":
+                sustainabilityRating -= 0.1; // Less sustainable practices
+                break;
+        }
+        
+        return Math.Max(0.0, Math.Min(1.0, sustainabilityRating));
+    }
+
+    private double CalculateEnvironmentalImpact(Input0Buffer row)
+    {
+        double environmentalImpact = 0.5; // Neutral impact
+        
+        // Fuel consumption environmental impact
+        if (!row.FuelConsumption_IsNull && row.FuelConsumption > 0)
+        {
+            environmentalImpact += (row.FuelConsumption / 20.0) * 0.3; // Higher fuel = higher impact
+        }
+        
+        // Emission level environmental impact
+        if (!row.EmissionLevel_IsNull && row.EmissionLevel > 0)
+        {
+            environmentalImpact += (row.EmissionLevel / 10.0) * 0.4; // Higher emissions = higher impact
+        }
+        
+        // Operation type environmental factor
+        switch (row.OperationType.ToLower())
+        {
+            case "chemical application":
+            case "pesticide application":
+                environmentalImpact += 0.3; // High environmental impact
+                break;
+            case "organic practices":
+            case "conservation tillage":
+                environmentalImpact -= 0.2; // Low environmental impact
+                break;
+        }
+        
+        return Math.Max(0.0, Math.Min(1.0, environmentalImpact));
+    }
+
+    private double CalculateResourceUtilization(Input0Buffer row)
+    {
+        double resourceUtilization = 0.5; // Base utilization
+        
+        // Cost efficiency factor
+        if (row.Acreage > 0 && row.Cost > 0)
+        {
+            double costPerAcre = (double)row.Cost / row.Acreage;
+            if (costPerAcre <= 150) resourceUtilization += 0.3; // Efficient resource use
+            else if (costPerAcre >= 400) resourceUtilization -= 0.2; // Inefficient resource use
+        }
+        
+        // Quantity utilization
+        if (row.Quantity > 0)
+        {
+            resourceUtilization += Math.Min(row.Quantity / 1000.0, 0.2); // Higher quantity = better utilization
+        }
+        
+        return Math.Max(0.0, Math.Min(1.0, resourceUtilization));
+    }
+
+    private string CategorizeOperation(Input0Buffer row)
+    {
+        string operationType = row.OperationType.ToLower();
+        
+        foreach (var category in operationCategories)
+        {
+            if (category.Value.Any(op => operationType.Contains(op.ToLower())))
+            {
+                return category.Key;
+            }
+        }
+        
+        return "General Operations";
+    }
+
+    private double CalculateSeasonalityFactor(Input0Buffer row)
+    {
+        string season = GetSeason(row.OperationDate);
+        
+        if (seasonalFactors.ContainsKey(season))
+        {
+            return seasonalFactors[season];
+        }
+        
+        return 1.0; // Default factor
+    }
+
+    private double CalculateWeatherImpactScore(Input0Buffer row)
+    {
+        if (row.WeatherConditions_IsNull || string.IsNullOrEmpty(row.WeatherConditions))
+            return 0.5; // Neutral impact
+        
+        string weather = row.WeatherConditions.ToLower();
+        
+        if (weather.Contains("sunny") || weather.Contains("clear"))
+            return 0.8; // Positive impact
+        
+        if (weather.Contains("rain") || weather.Contains("storm"))
+            return 0.2; // Negative impact
+        
+        if (weather.Contains("cloudy") || weather.Contains("overcast"))
+            return 0.6; // Slightly positive
+        
+        return 0.5; // Neutral
+    }
+
+    private double CalculateSoilConditionScore(Input0Buffer row)
+    {
+        if (row.SoilConditions_IsNull || string.IsNullOrEmpty(row.SoilConditions))
+            return 0.5; // Neutral condition
+        
+        string soil = row.SoilConditions.ToLower();
+        
+        if (soil.Contains("excellent") || soil.Contains("optimal"))
+            return 0.9; // Excellent conditions
+        
+        if (soil.Contains("good") || soil.Contains("favorable"))
+            return 0.7; // Good conditions
+        
+        if (soil.Contains("poor") || soil.Contains("challenging"))
+            return 0.3; // Poor conditions
+        
+        if (soil.Contains("wet") || soil.Contains("muddy"))
+            return 0.4; // Challenging conditions
+        
+        return 0.5; // Average conditions
+    }
+
+    private string GenerateOptimizationRecommendations(Input0Buffer row)
+    {
+        var recommendations = new List<string>();
+        
+        // Cost optimization
+        if (row.Acreage > 0 && row.Cost > 0)
+        {
+            double costPerAcre = (double)row.Cost / row.Acreage;
+            if (costPerAcre >= 300)
+            {
+                recommendations.Add("Consider cost reduction strategies");
+            }
+        }
+        
+        // Fuel efficiency
+        if (!row.FuelConsumption_IsNull && row.FuelConsumption >= 15.0)
+        {
+            recommendations.Add("Optimize fuel consumption through equipment maintenance");
+        }
+        
+        // Environmental impact
+        if (!row.EmissionLevel_IsNull && row.EmissionLevel >= 8.0)
+        {
+            recommendations.Add("Consider lower-emission equipment or practices");
+        }
+        
+        // Weather-based recommendations
+        var weatherImpact = CalculateWeatherImpactScore(row);
+        if (weatherImpact <= 0.3)
+        {
+            recommendations.Add("Consider rescheduling operations for better weather conditions");
+        }
+        
+        // Soil condition recommendations
+        var soilScore = CalculateSoilConditionScore(row);
+        if (soilScore <= 0.4)
+        {
+            recommendations.Add("Improve soil conditions before next operation");
+        }
+        
+        return string.Join("; ", recommendations);
+    }
+
+    private string ProcessOperationMetrics(Input0Buffer row)
+    {
+        var metrics = new Dictionary<string, object>
+        {
+            {"operation_id", row.OperationID},
+            {"farm_id", row.FarmID},
+            {"operation_type", row.OperationType},
+            {"operation_date", row.OperationDate},
+            {"efficiency_metrics", new {
+                efficiency_score = CalculateEfficiencyScore(row),
+                cost_per_acre = CalculateCostPerAcre(row),
+                productivity_index = CalculateProductivityIndex(row)
+            }},
+            {"sustainability_metrics", new {
+                sustainability_rating = CalculateSustainabilityRating(row),
+                environmental_impact = CalculateEnvironmentalImpact(row),
+                resource_utilization = CalculateResourceUtilization(row)
+            }},
+            {"operational_factors", new {
+                operation_category = CategorizeOperation(row),
+                seasonality_factor = CalculateSeasonalityFactor(row),
+                weather_impact = CalculateWeatherImpactScore(row),
+                soil_condition_score = CalculateSoilConditionScore(row)
+            }},
+            {"recommendations", GenerateOptimizationRecommendations(row)},
+            {"processing_timestamp", DateTime.Now}
+        };
+        
+        return JsonSerializer.Serialize(metrics);
+    }
+
+    private string GetSeason(DateTime date)
+    {
+        int month = date.Month;
+        
+        if (month >= 3 && month <= 5) return "Spring";
+        if (month >= 6 && month <= 8) return "Summer";
+        if (month >= 9 && month <= 11) return "Fall";
+        return "Winter";
+    }
+}
+                ]]>
+              </script>
+            </component>
+
+            <!-- Conditional Split: Data Quality Check -->
+            <component name="Data Quality Check" componentClassID="Microsoft.ConditionalSplit" contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0">
+              <properties>
+                <property name="DefaultOutputName" dataType="System.String">Quality Failed</property>
+              </properties>
+              <inputs>
+                <input name="Conditional Split Input" />
+              </inputs>
+              <outputs>
+                <output name="High Quality Operations" synchronousInputId="1">
+                  <properties>
+                    <property name="Expression" dataType="System.String">EfficiencyScore > 60.0 && ProductivityIndex > 0.4 && !ISNULL(ProcessedMetrics)</property>
+                    <property name="FriendlyExpression" dataType="System.String">EfficiencyScore > 60.0 && ProductivityIndex > 0.4 && !ISNULL(ProcessedMetrics)</property>
+                  </properties>
+                </output>
+                <output name="Standard Quality Operations" synchronousInputId="1">
+                  <properties>
+                    <property name="Expression" dataType="System.String">EfficiencyScore > 30.0 && !ISNULL(ProcessedMetrics)</property>
+                    <property name="FriendlyExpression" dataType="System.String">EfficiencyScore > 30.0 && !ISNULL(ProcessedMetrics)</property>
+                  </properties>
+                </output>
+                <output name="Quality Failed" synchronousInputId="1" isErrorOut="false" />
+              </outputs>
+            </component>
+
+            <!-- OLE DB Destination: High Quality Operations -->
+            <component name="High Quality Operations Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[Main].[FarmOperationsAnalytics]</property>
+                <property name="AccessMode" dataType="System.Int32">3</property>
+                <property name="FastLoadOptions" dataType="System.String">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property name="FastLoadMaxInsertCommitSize" dataType="System.Int32">2147483647</property>
+              </properties>
+              <inputs>
+                <input name="OLE DB Destination Input" hasSideEffects="true" />
+              </inputs>
+            </component>
+
+            <!-- OLE DB Destination: Standard Quality Operations -->
+            <component name="Standard Quality Operations Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[Main].[FarmOperationsAnalytics_Review]</property>
+                <property name="AccessMode" dataType="System.Int32">3</property>
+                <property name="FastLoadOptions" dataType="System.String">TABLOCK</property>
+              </properties>
+              <inputs>
+                <input name="OLE DB Destination Input" hasSideEffects="true" />
+              </inputs>
+            </component>
+
+            <!-- OLE DB Destination: Quality Failed Records -->
+            <component name="Quality Failed Destination" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[LOG].[FarmOperations_Errors]</property>
+                <property name="AccessMode" dataType="System.Int32">3</property>
+                <property name="FastLoadOptions" dataType="System.String">TABLOCK</property>
+              </properties>
+              <inputs>
+                <input name="OLE DB Destination Input" hasSideEffects="true" />
+              </inputs>
+            </component>
+          </components>
+
+          <paths>
+            <path startId="Farm Management Systems Source.OLE DB Source Output" endId="Farm Operations Analytics Processor.Input 0" />
+            <path startId="Farm Operations Analytics Processor.Output 0" endId="Data Quality Check.Conditional Split Input" />
+            <path startId="Data Quality Check.High Quality Operations" endId="High Quality Operations Destination.OLE DB Destination Input" />
+            <path startId="Data Quality Check.Standard Quality Operations" endId="Standard Quality Operations Destination.OLE DB Destination Input" />
+            <path startId="Data Quality Check.Quality Failed" endId="Quality Failed Destination.OLE DB Destination Input" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute SQL Task: Update Processing Status -->
+    <DTS:Executable DTS:refId="Package\Update Processing Status" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{A7B8C9D0-E1F2-3A4B-5C6D-7E8F9A0B1C2D}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Update Processing Status">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{F6A7B8C9-D0E1-2F3A-4B5C-6D7E8F9A0B1C}" SQLTask:SqlStatementSource="
+          UPDATE [STG].[FarmOperations_Raw] 
+          SET ProcessingStatus = 'COMPLETED',
+              ProcessedDate = GETDATE(),
+              ProcessedRecords = ?
+          WHERE ProcessingStatus = 'PENDING'
+            AND CreatedDate >= DATEADD(day, -7, GETDATE());
+          
+          INSERT INTO [LOG].[PackageExecution] (PackageName, ExecutionStatus, StartTime, EndTime, RecordsProcessed)
+          VALUES ('01_Extract_Farm_Operations_Data', 'SUCCESS', ?, GETDATE(), ?);
+        " SQLTask:ParameterMapping="0,Input,ProcessedOperations,LONG;1,Input,ExtractStartTime,DATE;2,Input,ProcessedOperations,LONG;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Extract to Update]" DTS:CreationName="" DTS:DTSID="{B8C9D0E1-F2A3-4B5C-6D7E-8F9A0B1C2D3E}" DTS:From="Package\Extract Farm Operations Data" DTS:LogicalAnd="True" DTS:ObjectName="Extract to Update" DTS:To="Package\Update Processing Status" />
+  </DTS:PrecedenceConstraints>
+
+  <DTS:LoggingOptions DTS:EventFilter="OnError,OnWarning,OnInformation,OnTaskFailed,OnProgress,OnVariableValueChanged,OnPostExecute,OnPreExecute" DTS:LoggingMode="Enabled">
+    <DTS:Property DTS:Name="EventFilterKind" DTS:Value="1" />
+    <DTS:Property DTS:Name="LoggingMode" DTS:Value="2" />
+  </DTS:LoggingOptions>
+
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[AgricultureDB]" DTS:CreationName="OLEDB" DTS:DTSID="{F6A7B8C9-D0E1-2F3A-4B5C-6D7E8F9A0B1C}" DTS:ObjectName="AgricultureDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=AgricultureAnalyticsDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+</DTS:Executable>

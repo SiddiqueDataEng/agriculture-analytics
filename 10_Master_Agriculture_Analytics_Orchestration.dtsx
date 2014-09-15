@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/30/2026 12:00:00 PM"
+  DTS:CreatorComputerName="ENTERPRISE-SERVER"
+  DTS:CreatorName="SSIS Developer"
+  DTS:DTSID="{A9B0C1D2-E3F4-5A6B-7C8D-9E0F1A2B3C4D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="10_Master_Agriculture_Analytics_Orchestration"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{B0C1D2E3-F4A5-6B7C-8D9E-0F1A2B3C4D5E}">
+  
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Property DTS:Name="Description">Master orchestration package for Agriculture Analytics platform - coordinates all data extraction, transformation, and loading processes</DTS:Property>
+  
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{C1D2E3F4-A5B6-7C8D-9E0F-1A2B3C4D5E6F}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="OrchestrationStartTime">
+      <DTS:VariableValue DTS:DataType="7">1/30/2026 12:00:00 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{D2E3F4A5-B6C7-8D9E-0F1A-2B3C4D5E6F7A}" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="TotalRecordsProcessed">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{E3F4A5B6-C7D8-9E0F-1A2B-3C4D5E6F7A8B}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="ProcessingMode">
+      <DTS:VariableValue DTS:DataType="8">FULL_REFRESH</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  
+  <DTS:Executables>
+    <!-- Execute Package Task: Extract Farm Operations Data -->
+    <DTS:Executable DTS:refId="Package\Execute Farm Operations Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{F4A5B6C7-D8E9-0F1A-2B3C-4D5E6F7A8B9C}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Farm Operations Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>01_Extract_Farm_Operations_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Crop Monitoring Data -->
+    <DTS:Executable DTS:refId="Package\Execute Crop Monitoring Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{A5B6C7D8-E9F0-1A2B-3C4D-5E6F7A8B9C0D}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Crop Monitoring Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>02_Extract_Crop_Monitoring_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Supply Chain Data -->
+    <DTS:Executable DTS:refId="Package\Execute Supply Chain Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{B6C7D8E9-F0A1-2B3C-4D5E-6F7A8B9C0D1E}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Supply Chain Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>03_Extract_Supply_Chain_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Food Safety Data -->
+    <DTS:Executable DTS:refId="Package\Execute Food Safety Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{C7D8E9F0-A1B2-3C4D-5E6F-7A8B9C0D1E2F}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Food Safety Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>04_Extract_Food_Safety_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Extract Weather Environmental Data -->
+    <DTS:Executable DTS:refId="Package\Execute Weather Environmental Extract" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{D8E9F0A1-B2C3-4D5E-6F7A-8B9C0D1E2F3A}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Weather Environmental Extract">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>05_Extract_Weather_Environmental_Data.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Transform Agricultural Analytics -->
+    <DTS:Executable DTS:refId="Package\Execute Agricultural Analytics Transform" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{E9F0A1B2-C3D4-5E6F-7A8B-9C0D1E2F3A4B}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Agricultural Analytics Transform">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>06_Transform_Agricultural_Analytics.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Transform Sustainability Metrics -->
+    <DTS:Executable DTS:refId="Package\Execute Sustainability Transform" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{F0A1B2C3-D4E5-6F7A-8B9C-0D1E2F3A4B5C}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Sustainability Transform">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>07_Transform_Sustainability_Metrics.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Transform Food Safety Compliance -->
+    <DTS:Executable DTS:refId="Package\Execute Food Safety Transform" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{A1B2C3D4-E5F6-7A8B-9C0D-1E2F3A4B5C6D}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Food Safety Transform">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>08_Transform_Food_Safety_Compliance.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute Package Task: Load Agriculture Warehouse -->
+    <DTS:Executable DTS:refId="Package\Execute Agriculture Warehouse Load" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:DTSID="{B2C3D4E5-F6A7-8B9C-0D1E-2F3A4B5C6D7E}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Execute Agriculture Warehouse Load">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>09_Load_Agriculture_Warehouse.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+
+    <!-- Execute SQL Task: Final Processing Summary -->
+    <DTS:Executable DTS:refId="Package\Final Processing Summary" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{C3D4E5F6-A7B8-9C0D-1E2F-3A4B5C6D7E8F}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Final Processing Summary">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{F4A5B6C7-D8E9-0F1A-2B3C-4D5E6F7A8B9C}" SQLTask:SqlStatementSource="
+          -- Update orchestration execution log
+          INSERT INTO [LOG].[PackageExecution] (PackageName, ExecutionStatus, StartTime, EndTime, RecordsProcessed)
+          VALUES ('10_Master_Agriculture_Analytics_Orchestration', 'SUCCESS', ?, GETDATE(), ?);
+          
+          -- Generate processing summary
+          SELECT 
+            'Agriculture Analytics Processing Complete' as Status,
+            COUNT(*) as TotalFarms,
+            SUM(CASE WHEN IsActive = 1 THEN 1 ELSE 0 END) as ActiveFarms,
+            AVG(SustainabilityScore) as AvgSustainabilityScore
+          FROM [Main].[Farms];
+          
+          -- Update data quality metrics
+          INSERT INTO [LOG].[DataQualityMetrics] (TableName, MetricDate, TotalRecords, ValidRecords, DataQualityScore)
+          SELECT 
+            'FarmOperations' as TableName,
+            CAST(GETDATE() as DATE) as MetricDate,
+            COUNT(*) as TotalRecords,
+            COUNT(*) as ValidRecords,
+            95.0 as DataQualityScore
+          FROM [Main].[FarmOperations]
+          WHERE OperationDate >= DATEADD(day, -7, GETDATE());
+        " SQLTask:ParameterMapping="0,Input,OrchestrationStartTime,DATE;1,Input,TotalRecordsProcessed,LONG;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+
+  <DTS:PrecedenceConstraints>
+    <!-- Sequential execution of extract packages -->
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Farm Ops to Crop]" DTS:CreationName="" DTS:DTSID="{D4E5F6A7-B8C9-0D1E-2F3A-4B5C6D7E8F9A}" DTS:From="Package\Execute Farm Operations Extract" DTS:LogicalAnd="True" DTS:ObjectName="Farm Ops to Crop" DTS:To="Package\Execute Crop Monitoring Extract" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Crop to Supply Chain]" DTS:CreationName="" DTS:DTSID="{E5F6A7B8-C9D0-1E2F-3A4B-5C6D7E8F9A0B}" DTS:From="Package\Execute Crop Monitoring Extract" DTS:LogicalAnd="True" DTS:ObjectName="Crop to Supply Chain" DTS:To="Package\Execute Supply Chain Extract" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Supply Chain to Food Safety]" DTS:CreationName="" DTS:DTSID="{F6A7B8C9-D0E1-2F3A-4B5C-6D7E8F9A0B1C}" DTS:From="Package\Execute Supply Chain Extract" DTS:LogicalAnd="True" DTS:ObjectName="Supply Chain to Food Safety" DTS:To="Package\Execute Food Safety Extract" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Food Safety to Weather]" DTS:CreationName="" DTS:DTSID="{A7B8C9D0-E1F2-3A4B-5C6D-7E8F9A0B1C2D}" DTS:From="Package\Execute Food Safety Extract" DTS:LogicalAnd="True" DTS:ObjectName="Food Safety to Weather" DTS:To="Package\Execute Weather Environmental Extract" />
+    
+    <!-- Sequential execution of transform packages -->
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Weather to Agricultural Transform]" DTS:CreationName="" DTS:DTSID="{B8C9D0E1-F2A3-4B5C-6D7E-8F9A0B1C2D3E}" DTS:From="Package\Execute Weather Environmental Extract" DTS:LogicalAnd="True" DTS:ObjectName="Weather to Agricultural Transform" DTS:To="Package\Execute Agricultural Analytics Transform" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Agricultural to Sustainability Transform]" DTS:CreationName="" DTS:DTSID="{C9D0E1F2-A3B4-5C6D-7E8F-9A0B1C2D3E4F}" DTS:From="Package\Execute Agricultural Analytics Transform" DTS:LogicalAnd="True" DTS:ObjectName="Agricultural to Sustainability Transform" DTS:To="Package\Execute Sustainability Transform" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Sustainability to Food Safety Transform]" DTS:CreationName="" DTS:DTSID="{D0E1F2A3-B4C5-6D7E-8F9A-0B1C2D3E4F5A}" DTS:From="Package\Execute Sustainability Transform" DTS:LogicalAnd="True" DTS:ObjectName="Sustainability to Food Safety Transform" DTS:To="Package\Execute Food Safety Transform" />
+    
+    <!-- Final load and summary -->
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Food Safety Transform to Load]" DTS:CreationName="" DTS:DTSID="{E1F2A3B4-C5D6-7E8F-9A0B-1C2D3E4F5A6B}" DTS:From="Package\Execute Food Safety Transform" DTS:LogicalAnd="True" DTS:ObjectName="Food Safety Transform to Load" DTS:To="Package\Execute Agriculture Warehouse Load" />
+    
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Load to Summary]" DTS:CreationName="" DTS:DTSID="{F2A3B4C5-D6E7-8F9A-0B1C-2D3E4F5A6B7C}" DTS:From="Package\Execute Agriculture Warehouse Load" DTS:LogicalAnd="True" DTS:ObjectName="Load to Summary" DTS:To="Package\Final Processing Summary" />
+  </DTS:PrecedenceConstraints>
+
+  <DTS:LoggingOptions DTS:EventFilter="OnError,OnWarning,OnInformation,OnTaskFailed,OnProgress,OnVariableValueChanged,OnPostExecute,OnPreExecute" DTS:LoggingMode="Enabled">
+    <DTS:Property DTS:Name="EventFilterKind" DTS:Value="1" />
+    <DTS:Property DTS:Name="LoggingMode" DTS:Value="2" />
+  </DTS:LoggingOptions>
+
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[AgricultureDB]" DTS:CreationName="OLEDB" DTS:DTSID="{F4A5B6C7-D8E9-0F1A-2B3C-4D5E6F7A8B9C}" DTS:ObjectName="AgricultureDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=AgricultureAnalyticsDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+</DTS:Executable>

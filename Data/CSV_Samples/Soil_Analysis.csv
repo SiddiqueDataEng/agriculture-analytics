@@ -1,0 +1,31 @@
+SoilID,FarmID,FieldID,SampleDate,pH_Level,Organic_Matter_Percent,Nitrogen_PPM,Phosphorus_PPM,Potassium_PPM,Calcium_PPM,Magnesium_PPM,Sulfur_PPM,Iron_PPM,Zinc_PPM,Manganese_PPM,Copper_PPM,Boron_PPM,Soil_Texture,Drainage_Class,Salinity_Level,CEC_meq_100g,Base_Saturation_Percent,Recommendations,TestingLab,RecordDate
+SOIL001,FARM001,FIELD_A1,2025-11-15,6.8,3.2,45,28,180,1200,85,12,25,2.1,8.5,1.2,0.8,Loam,Well Drained,Low,18.5,78,Add lime to raise pH,AgriTest Labs,2026-01-30
+SOIL002,FARM001,FIELD_A2,2025-11-15,7.1,2.8,38,32,165,1350,92,15,22,1.8,7.2,1.0,0.6,Sandy Loam,Well Drained,Low,16.2,82,Maintain current fertility,AgriTest Labs,2026-01-30
+SOIL003,FARM002,FIELD_B1,2025-10-20,6.5,4.1,52,35,220,1450,105,18,28,2.5,9.8,1.4,1.0,Clay Loam,Moderately Drained,Low,22.8,75,Increase phosphorus,Midwest Soil Lab,2026-01-30
+SOIL004,FARM002,FIELD_B2,2025-10-20,6.2,3.8,48,22,195,1280,88,14,24,2.2,8.1,1.1,0.9,Clay Loam,Moderately Drained,Low,21.5,72,Add phosphorus and lime,Midwest Soil Lab,2026-01-30
+SOIL005,FARM003,FIELD_C1,2025-09-30,7.2,2.5,42,18,145,1180,78,10,18,1.5,6.2,0.8,0.5,Silt Loam,Well Drained,Low,15.8,85,Add phosphorus,Great Plains Soil,2026-01-30
+SOIL006,FARM003,FIELD_C2,2025-09-30,7.0,2.8,38,20,158,1220,82,11,20,1.6,6.8,0.9,0.6,Silt Loam,Well Drained,Low,16.5,83,Maintain current program,Great Plains Soil,2026-01-30
+SOIL007,FARM004,PASTURE_1,2025-08-15,6.8,3.5,35,25,175,1320,95,16,26,2.0,7.5,1.2,0.8,Clay,Poorly Drained,Low,24.2,76,Improve drainage,Mountain Soil Services,2026-01-30
+SOIL008,FARM004,PASTURE_2,2025-08-15,7.0,3.2,32,28,168,1380,98,17,24,1.9,7.8,1.1,0.7,Clay,Poorly Drained,Low,23.8,79,Monitor soil compaction,Mountain Soil Services,2026-01-30
+SOIL009,FARM005,ORCHARD_1,2025-12-01,6.5,4.2,58,42,285,1580,125,22,35,3.2,12.5,1.8,1.2,Loam,Well Drained,Low,25.5,74,Excellent fertility levels,Pacific Soil Lab,2026-01-30
+SOIL010,FARM005,ORCHARD_2,2025-12-01,6.8,3.9,55,38,270,1520,118,20,32,2.9,11.8,1.6,1.1,Loam,Well Drained,Low,24.2,77,Maintain organic matter,Pacific Soil Lab,2026-01-30
+SOIL011,FARM006,FIELD_D1,2025-10-10,7.3,2.2,35,15,125,1050,68,8,15,1.2,5.5,0.7,0.4,Sandy Loam,Excessively Drained,Low,12.8,88,Add organic matter,Corn Belt Analytics,2026-01-30
+SOIL012,FARM006,FIELD_D2,2025-10-10,7.1,2.6,38,18,138,1120,72,9,17,1.4,6.1,0.8,0.5,Sandy Loam,Excessively Drained,Low,13.5,86,Increase phosphorus,Corn Belt Analytics,2026-01-30
+SOIL013,FARM007,VINEYARD_1,2025-11-30,7.8,2.1,28,12,95,980,58,6,12,0.9,4.2,0.5,0.3,Sandy,Excessively Drained,Low,8.5,92,Reduce pH slightly,Napa Soil Services,2026-01-30
+SOIL014,FARM007,VINEYARD_2,2025-11-30,7.5,2.4,32,15,108,1020,62,7,14,1.1,4.8,0.6,0.4,Sandy,Excessively Drained,Low,9.2,90,Good for wine grapes,Napa Soil Services,2026-01-30
+SOIL015,FARM008,FIELD_E1,2025-09-25,7.4,1.8,25,10,88,850,48,5,10,0.8,3.5,0.4,0.2,Silt,Moderately Drained,Low,11.2,91,Add organic matter,Kansas Ag Lab,2026-01-30
+SOIL016,FARM008,FIELD_E2,2025-09-25,7.2,2.1,28,12,95,920,52,6,12,0.9,4.1,0.5,0.3,Silt,Moderately Drained,Low,12.5,89,Increase phosphorus,Kansas Ag Lab,2026-01-30
+SOIL017,FARM009,GROVE_1,2025-12-15,6.2,3.8,48,35,195,1420,108,19,28,2.4,9.2,1.3,0.9,Sandy Clay Loam,Well Drained,Low,19.8,71,Add lime,Florida Citrus Lab,2026-01-30
+SOIL018,FARM009,GROVE_2,2025-12-15,6.5,3.5,45,32,185,1380,102,17,26,2.2,8.8,1.2,0.8,Sandy Clay Loam,Well Drained,Low,18.5,74,Monitor micronutrients,Florida Citrus Lab,2026-01-30
+SOIL019,FARM010,RANGE_1,2025-08-30,7.0,2.8,30,20,145,1150,75,12,18,1.5,6.5,0.9,0.6,Clay Loam,Moderately Drained,Low,17.2,81,Good for grazing,Rocky Mountain Soil,2026-01-30
+SOIL020,FARM010,RANGE_2,2025-08-30,6.8,3.1,33,22,152,1200,78,13,20,1.6,7.1,1.0,0.7,Clay Loam,Moderately Drained,Low,18.5,79,Maintain current management,Rocky Mountain Soil,2026-01-30
+SOIL021,FARM011,FIELD_F1,2025-10-05,5.8,4.5,62,45,245,1680,135,25,38,3.5,14.2,2.0,1.4,Clay,Poorly Drained,Moderate,28.5,68,Add lime and improve drainage,Delta Soil Lab,2026-01-30
+SOIL022,FARM011,FIELD_F2,2025-10-05,6.1,4.2,58,42,235,1620,128,23,35,3.2,13.5,1.8,1.3,Clay,Poorly Drained,Moderate,27.2,70,Monitor salinity levels,Delta Soil Lab,2026-01-30
+SOIL023,FARM012,MAPLE_1,2025-09-15,5.5,6.2,75,55,285,1850,158,32,45,4.2,18.5,2.5,1.8,Loam,Well Drained,Low,32.5,65,Excellent organic matter,Vermont Soil Services,2026-01-30
+SOIL024,FARM012,MAPLE_2,2025-09-15,5.8,5.8,72,52,275,1780,152,30,42,3.9,17.2,2.3,1.6,Loam,Well Drained,Low,31.2,67,Add lime gradually,Vermont Soil Services,2026-01-30
+SOIL025,FARM013,DESERT_1,2025-11-20,8.2,0.8,12,5,45,520,28,3,8,0.4,2.1,0.2,0.1,Sand,Excessively Drained,High,4.2,95,Manage salinity,Desert Ag Lab,2026-01-30
+SOIL026,FARM013,DESERT_2,2025-11-20,8.0,1.1,15,7,52,580,32,4,10,0.5,2.5,0.3,0.2,Sand,Excessively Drained,High,5.1,93,Add organic amendments,Desert Ag Lab,2026-01-30
+SOIL027,FARM016,FIELD_G1,2025-10-15,6.9,3.4,45,28,175,1320,88,15,24,2.1,8.2,1.1,0.8,Silt Loam,Well Drained,Low,19.5,77,Good fertility balance,Illinois Soil Lab,2026-01-30
+SOIL028,FARM016,FIELD_G2,2025-10-15,7.1,3.1,42,25,168,1280,85,14,22,1.9,7.8,1.0,0.7,Silt Loam,Well Drained,Low,18.8,79,Maintain current program,Illinois Soil Lab,2026-01-30
+SOIL029,FARM019,HOP_1,2025-11-10,6.3,4.8,68,48,295,1720,142,28,42,3.8,15.5,2.2,1.5,Loam,Well Drained,Low,28.2,72,Excellent for hops,Oregon Soil Services,2026-01-30
+SOIL030,FARM019,HOP_2,2025-11-10,6.5,4.5,65,45,285,1680,138,26,40,3.6,14.8,2.0,1.4,Loam,Well Drained,Low,27.5,74,Monitor zinc levels,Oregon Soil Services,2026-01-30

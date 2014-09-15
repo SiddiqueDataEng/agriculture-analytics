@@ -1,0 +1,21 @@
+FarmID,FarmName,Location,State,Country,FarmSize_Acres,FarmType,OwnerName,EstablishedYear,CertificationStatus,ContactEmail,ContactPhone,LastUpdated
+FARM001,Green Valley Farms,Fresno,California,USA,2500,Organic Vegetables,John Smith,1985,Organic Certified,john.smith@greenvalley.com,559-555-0101,2026-01-30
+FARM002,Sunrise Dairy,Lancaster,Pennsylvania,USA,1200,Dairy,Mary Johnson,1978,FDA Approved,mary.johnson@sunrisedairy.com,717-555-0102,2026-01-30
+FARM003,Golden Grain Co,Omaha,Nebraska,USA,5000,Grain Production,Robert Wilson,1992,Non-GMO Certified,robert.wilson@goldengrain.com,402-555-0103,2026-01-30
+FARM004,Mountain View Ranch,Bozeman,Montana,USA,8000,Cattle Ranch,Sarah Davis,1965,USDA Certified,sarah.davis@mountainview.com,406-555-0104,2026-01-30
+FARM005,Pacific Orchards,Yakima,Washington,USA,800,Fruit Orchard,Michael Brown,1988,Organic Certified,michael.brown@pacificorchards.com,509-555-0105,2026-01-30
+FARM006,Midwest Corn Fields,Des Moines,Iowa,USA,3200,Corn Production,Jennifer Garcia,1995,Conventional,jennifer.garcia@midwestcorn.com,515-555-0106,2026-01-30
+FARM007,Coastal Vineyards,Napa,California,USA,600,Wine Grapes,David Martinez,1972,Sustainable Certified,david.martinez@coastalvines.com,707-555-0107,2026-01-30
+FARM008,Prairie Wheat Farm,Wichita,Kansas,USA,4500,Wheat Production,Lisa Anderson,1989,Conventional,lisa.anderson@prairiewheat.com,316-555-0108,2026-01-30
+FARM009,Sunshine Citrus,Orlando,Florida,USA,1500,Citrus Fruits,James Taylor,1983,Integrated Pest Management,james.taylor@sunshinecitrus.com,407-555-0109,2026-01-30
+FARM010,Rocky Mountain Beef,Colorado Springs,Colorado,USA,12000,Beef Cattle,Amanda White,1970,Grass-Fed Certified,amanda.white@rockymountainbeef.com,719-555-0110,2026-01-30
+FARM011,Delta Cotton Farm,Jackson,Mississippi,USA,2800,Cotton Production,Christopher Lee,1991,Conventional,christopher.lee@deltacotton.com,601-555-0111,2026-01-30
+FARM012,Maple Syrup Acres,Burlington,Vermont,USA,400,Maple Syrup,Patricia Harris,1987,Organic Certified,patricia.harris@maplesyrup.com,802-555-0112,2026-01-30
+FARM013,Desert Bloom Farm,Phoenix,Arizona,USA,900,Specialty Crops,Daniel Clark,1998,Water Efficient Certified,daniel.clark@desertbloom.com,602-555-0113,2026-01-30
+FARM014,Bluegrass Horse Farm,Lexington,Kentucky,USA,1800,Horse Breeding,Michelle Lewis,1975,Thoroughbred Certified,michelle.lewis@bluegrasshorse.com,859-555-0114,2026-01-30
+FARM015,Coastal Seafood Farm,Portland,Maine,USA,200,Aquaculture,Kevin Walker,2001,Sustainable Seafood Certified,kevin.walker@coastalseafood.com,207-555-0115,2026-01-30
+FARM016,Heartland Soybeans,Springfield,Illinois,USA,3800,Soybean Production,Rebecca Hall,1993,Non-GMO Certified,rebecca.hall@heartlandsoybeans.com,217-555-0116,2026-01-30
+FARM017,Alpine Dairy,Salt Lake City,Utah,USA,1100,Dairy,Steven Young,1986,Organic Certified,steven.young@alpinedairy.com,801-555-0117,2026-01-30
+FARM018,Lone Star Ranch,Austin,Texas,USA,15000,Mixed Livestock,Karen King,1968,Conventional,karen.king@lonestarranch.com,512-555-0118,2026-01-30
+FARM019,Emerald Valley Hops,Portland,Oregon,USA,350,Hops Production,Timothy Wright,2005,Organic Certified,timothy.wright@emeraldhops.com,503-555-0119,2026-01-30
+FARM020,Great Lakes Produce,Grand Rapids,Michigan,USA,2200,Mixed Vegetables,Nicole Lopez,1990,Good Agricultural Practices,nicole.lopez@greatlakesproduce.com,616-555-0120,2026-01-30
